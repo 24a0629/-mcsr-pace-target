@@ -1,0 +1,13 @@
+{
+  "name": "mcsr-ranked-pace",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test tests/core.test.mjs",
+    "test:py": "python -m unittest discover -s tests -p \"test_*.py\"",
+    "test:e2e": "playwright test"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.49.0"
+  }
+}

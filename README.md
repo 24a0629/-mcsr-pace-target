@@ -53,3 +53,8 @@ GitHub Pages + GitHub Actions で、データ収集から公開までを自動�
 - `tools/pace_reference.py`: ページの計算を、別の書き方(Python)で実装した参照実装。`python tools/pace_reference.py finishers.json --start 2 --target 13:00` で、同じ表を出して、照らし合わせられる。
 - 設定の「時間の箱の幅」と「最小サンプル数」の初期値は、実データで線の安定性を比べて決めた(NOTES.md の14章)。
 - 目標タイムの下の「この絞り込みで達成確率50%の目標にする」ボタンで、自分のランク・スタート形態に合った目標をすぐに出せる。
+
+## テスト
+- `tests/` に、計算・収集・設定・実際のブラウザでのテストがある。詳しくは `tests/README.md`。
+- GitHubに置くと、`test.yml` と `e2e.yml` が自動で動く(サイトの更新とは別なので、失敗しても、更新は止まらない)。
+- 見本ページ(Claudeの画面で見る用)は、`python tools/make_preview.py` で `index.html` から作る。2つを別々に直さない。
