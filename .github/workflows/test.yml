@@ -1,0 +1,23 @@
+name: test
+# 計算・収集・設定のテスト(ブラウザなし)。サイトの自動更新(update.yml)とは別なので、失敗しても、サイトの更新は止まりません。
+on:
+  push:
+    branches: [main]
+    paths: ['index.html', 'collect.py', 'tools/**', 'tests/**', '.github/workflows/test.yml']
+  pull_request:
+  workflow_dispatch:
+jobs:
+  unit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install numpy
+      - uses: actions/setup-node@v4
+        with: {node-version: "22"}
+      - name: 収集と参照実装のテスト(Python)
+        run: python -m unittest discover -s tests -p "test_*.py"
+      - name: ページの計算・設定・画面の切り替えのテスト(Node.js)
+        run: node --test tests/core.test.mjs
